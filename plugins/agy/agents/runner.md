@@ -40,7 +40,8 @@ bash "${CLAUDE_PLUGIN_ROOT}/scripts/agy-run.sh" ask [--model <alias>] "<prompt>"
   bash "${CLAUDE_PLUGIN_ROOT}/scripts/agy-run.sh" ask --model opus "fix the off-by-one"
   ```
   The wrapper resolves the alias and passes it to `agy --model` for that
-  call only. Supported aliases: `flash-low`, `flash-medium`, `flash`,
+  call only. Supported aliases: `hydrogen[-low|-medium|-high|-xhigh]`,
+`neon[-low|-medium|-high|-xhigh]`, `flash-low`, `flash-medium`, `flash`,
   `pro-low`, `pro-medium`, `pro`, `sonnet`, `opus`, `gpt-oss`. Model ids or
   display names from `agy models` (e.g. `"Claude Opus 5.5 (High)"`) are
   passed through.

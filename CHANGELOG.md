@@ -5,7 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.4.3] - 2026-12-17
+
+### Added
+- `--model` aliases for Gemini 4 Hydrogen and Gemini 4 Neon:
+  `hydrogen[-low|-medium|-high|-xhigh]` and `neon[-low|-medium|-high|-xhigh]`
+  (`hydrogen` and `neon` = Medium), checked by `tests/model-aliases.test.sh`.
+- Merged the permission relay and the direct `/agy:delegate` call on top of
+  0.4.2 (the settings lock machinery stays removed).
 
 ### Changed
 - Faster delegation. `/agy:delegate` and `/agy:research` call the wrapper

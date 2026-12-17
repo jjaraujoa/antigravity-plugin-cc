@@ -46,7 +46,8 @@ bash "${CLAUDE_PLUGIN_ROOT}/scripts/agy-run.sh" ask [--model <alias>] "<research
   whatever the TUI is currently set to (a reasoning-strong model like
   `pro` or `opus` works well for research).
 
-Aliases: `flash-low`, `flash-medium`, `flash`, `pro-low`, `pro-medium`, `pro`, `sonnet`,
+Aliases: `hydrogen[-low|-medium|-high|-xhigh]`,
+`neon[-low|-medium|-high|-xhigh]`, `flash-low`, `flash-medium`, `flash`, `pro-low`, `pro-medium`, `pro`, `sonnet`,
 `opus`, `gpt-oss`. Model ids or display names from `agy models` (e.g. `"Claude Opus 5.5 (High)"`)
 are passed through to `agy --model`. Run `/agy:help` for the full table.
 

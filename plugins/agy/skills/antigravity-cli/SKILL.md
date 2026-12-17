@@ -36,7 +36,8 @@ Pass agy-native flags through after the prompt argument.
 
 ## Model aliases (consumed by the wrapper)
 
-`flash-low`, `flash-medium` (`flash-med`), `flash` (`flash-high`),
+`hydrogen-{low,medium,high,xhigh}` (`hydrogen` = Medium), `neon-{low,medium,high,xhigh}`
+(`neon` = Medium), `flash-low`, `flash-medium` (`flash-med`), `flash` (`flash-high`),
 `pro-low`, `pro-medium`, `pro` (`pro-high`, `argon`), `sonnet` (`claude-sonnet`),
 `opus` (`claude-opus`), `gpt-oss` (`gpt-oss-120b`). Any other value (a
 model id or display name from `agy models`, e.g. `"Claude Opus 5.5 (High)"`)
