@@ -36,7 +36,8 @@ Pass agy-native flags through after the prompt argument.
 
 ## Model aliases (consumed by the wrapper)
 
-`flash-low`, `flash-medium` (`flash-med`), `flash` (`flash-high`),
+`hydrogen-{low,medium,high,xhigh}` (`hydrogen` = Medium), `neon-{low,medium,high,xhigh}`
+(`neon` = Medium), `flash-low`, `flash-medium` (`flash-med`), `flash` (`flash-high`),
 `pro-low`, `pro-medium`, `pro` (`pro-high`, `argon`), `sonnet` (`claude-sonnet`),
 `opus` (`claude-opus`), `gpt-oss` (`gpt-oss-120b`). Any other value (a
 model id or display name from `agy models`, e.g. `"Claude Opus 5.5 (High)"`)
@@ -44,6 +45,17 @@ is passed through to `agy --model`.
 
 Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/agy-run.sh" help` for the
 authoritative list.
+
+## Permission relay
+
+`ask` runs agy with `--mode accept-edits --output-format json`. Permissions
+agy can't prompt for headlessly come back as an `[agy-permission-request]`
+block (exit 75) with the conversation id and exact commands. The parent
+thread asks the user, then resumes with `--resume <id>` and
+`--allow-once "<cmd>"` / `--allow-always "<cmd>"` (exact-match
+`command(<cmd>)` rules in `~/.gemini/antigravity-cli/settings.json`;
+once-rules are removed when the call ends). Set `AGY_PERMISSION_MODE` to
+override the agy mode.
 
 ## agy-native flags worth knowing
 

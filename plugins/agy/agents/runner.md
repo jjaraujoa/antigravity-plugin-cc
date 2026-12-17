@@ -1,7 +1,7 @@
 ---
 name: runner
 description: Forward a task to the Google Antigravity CLI (`agy`). Use proactively when the parent thread should delegate a focused coding, debugging, refactor, or research task to Antigravity — or when the user says "ask agy", "delegate to agy", "run this through Antigravity", or "let Gemini take this".
-model: sonnet
+model: haiku
 tools: Bash
 skills:
   - antigravity-cli
@@ -40,7 +40,8 @@ bash "${CLAUDE_PLUGIN_ROOT}/scripts/agy-run.sh" ask [--model <alias>] "<prompt>"
   bash "${CLAUDE_PLUGIN_ROOT}/scripts/agy-run.sh" ask --model opus "fix the off-by-one"
   ```
   The wrapper resolves the alias and passes it to `agy --model` for that
-  call only. Supported aliases: `flash-low`, `flash-medium`, `flash`,
+  call only. Supported aliases: `hydrogen[-low|-medium|-high|-xhigh]`,
+`neon[-low|-medium|-high|-xhigh]`, `flash-low`, `flash-medium`, `flash`,
   `pro-low`, `pro-medium`, `pro`, `sonnet`, `opus`, `gpt-oss`. Model ids or
   display names from `agy models` (e.g. `"Claude Opus 5.5 (High)"`) are
   passed through.
@@ -51,8 +52,19 @@ bash "${CLAUDE_PLUGIN_ROOT}/scripts/agy-run.sh" ask [--model <alias>] "<prompt>"
   that error verbatim and stop. Do not try to install or log in for the
   user.
 
+## Permission requests
+
+The wrapper flags `--resume <conversation_id>`, `--allow-once "<cmd>"` and
+`--allow-always "<cmd>"` go **before** the prompt argument, like `--model`.
+Forward them exactly as the parent gave them; never add them yourself.
+
+If the wrapper exits with code 75, its stdout ends with an
+`[agy-permission-request]` block. Return the full stdout verbatim (including
+the block) and stop: only the parent thread can ask the user. Never retry
+with `--dangerously-skip-permissions` or grant permissions on your own.
+
 ## Response style
 
 - Return Antigravity's stdout exactly as-is. No leading or trailing commentary.
-- If the Bash call fails with a non-zero exit code, return the captured stderr
-  verbatim and stop.
+- If the Bash call fails with a non-zero exit code other than 75, return the
+  captured stderr verbatim and stop.
