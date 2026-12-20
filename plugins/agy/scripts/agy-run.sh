@@ -103,14 +103,18 @@ print_model_table() {
   local fd="${1:-2}"
   {
     echo "Aliases (case-insensitive):"
-    echo "  hydrogen-low                  -> Gemini 4 Hydrogen (Low)"
-    echo "  hydrogen, hydrogen-medium     -> Gemini 4 Hydrogen (Medium)"
-    echo "  hydrogen-high                 -> Gemini 4 Hydrogen (High)"
-    echo "  hydrogen-xhigh                -> Gemini 4 Hydrogen (XHigh)"
-    echo "  neon-low                      -> Gemini 4 Neon (Low)"
-    echo "  neon, neon-medium             -> Gemini 4 Neon (Medium)"
-    echo "  neon-high                     -> Gemini 4 Neon (High)"
-    echo "  neon-xhigh                    -> Gemini 4 Neon (XHigh)"
+    echo "  helium-low                    -> gemini-helium-low     (Gemini Helium, Low)"
+    echo "  helium, helium-medium         -> gemini-helium-medium  (Gemini Helium, Medium)"
+    echo "  helium-high                   -> gemini-helium-high    (Gemini Helium, High)"
+    echo "  helium-xhigh                  -> gemini-helium-xhigh   (Gemini Helium, XHigh)"
+    echo "  hydrogen-low                  -> gemini-4-hydrogen-low     (Gemini 4 Hydrogen, Low)"
+    echo "  hydrogen, hydrogen-medium     -> gemini-4-hydrogen-medium  (Gemini 4 Hydrogen, Medium)"
+    echo "  hydrogen-high                 -> gemini-4-hydrogen-high    (Gemini 4 Hydrogen, High)"
+    echo "  hydrogen-xhigh                -> gemini-4-hydrogen-xhigh   (Gemini 4 Hydrogen, XHigh)"
+    echo "  neon-low                      -> gemini-4-neon-low     (Gemini 4 Neon, Low)"
+    echo "  neon, neon-medium             -> gemini-4-neon-medium  (Gemini 4 Neon, Medium)"
+    echo "  neon-high                     -> gemini-4-neon-high    (Gemini 4 Neon, High)"
+    echo "  neon-xhigh                    -> gemini-4-neon-xhigh   (Gemini 4 Neon, XHigh)"
     echo "  flash-low                     -> Gemini 3.8 Flash (Low)"
     echo "  flash-medium, flash-med       -> Gemini 3.8 Flash (Medium)"
     echo "  flash, flash-high             -> Gemini 3.8 Flash (High)"
@@ -129,21 +133,27 @@ print_model_table() {
 resolve_model_alias() {
   local input="${1:-}"
   if [ -z "$input" ]; then
-    echo "error: --model requires a non-empty value (e.g. --model hydrogen)" >&2
+    echo "error: --model requires a non-empty value (e.g. --model helium)" >&2
     print_model_table 2
     exit 64
   fi
   # bash 3.2 (macOS /bin/bash) lacks ${var,,}, hence tr.
   local lc; lc="$(printf '%s' "$input" | tr '[:upper:]' '[:lower:]')"
   case "$lc" in
-    hydrogen-low)                  printf '%s' "Gemini 4 Hydrogen (Low)" ;;
-    hydrogen|hydrogen-medium|hydrogen-med) printf '%s' "Gemini 4 Hydrogen (Medium)" ;;
-    hydrogen-high)                 printf '%s' "Gemini 4 Hydrogen (High)" ;;
-    hydrogen-xhigh)                printf '%s' "Gemini 4 Hydrogen (XHigh)" ;;
-    neon-low)                      printf '%s' "Gemini 4 Neon (Low)" ;;
-    neon|neon-medium|neon-med)     printf '%s' "Gemini 4 Neon (Medium)" ;;
-    neon-high)                     printf '%s' "Gemini 4 Neon (High)" ;;
-    neon-xhigh)                    printf '%s' "Gemini 4 Neon (XHigh)" ;;
+    # Gemini Helium, Hydrogen and Neon map to agy model ids: their display
+    # names in `agy models` changed ("Gemini Hydrogen (High)", no "4"), ids did not.
+    helium-low)                    printf '%s' "gemini-helium-low" ;;
+    helium|helium-medium|helium-med) printf '%s' "gemini-helium-medium" ;;
+    helium-high)                   printf '%s' "gemini-helium-high" ;;
+    helium-xhigh)                  printf '%s' "gemini-helium-xhigh" ;;
+    hydrogen-low)                  printf '%s' "gemini-4-hydrogen-low" ;;
+    hydrogen|hydrogen-medium|hydrogen-med) printf '%s' "gemini-4-hydrogen-medium" ;;
+    hydrogen-high)                 printf '%s' "gemini-4-hydrogen-high" ;;
+    hydrogen-xhigh)                printf '%s' "gemini-4-hydrogen-xhigh" ;;
+    neon-low)                      printf '%s' "gemini-4-neon-low" ;;
+    neon|neon-medium|neon-med)     printf '%s' "gemini-4-neon-medium" ;;
+    neon-high)                     printf '%s' "gemini-4-neon-high" ;;
+    neon-xhigh)                    printf '%s' "gemini-4-neon-xhigh" ;;
     flash-low)                     printf '%s' "Gemini 3.8 Flash (Low)" ;;
     flash-medium|flash-med)        printf '%s' "Gemini 3.8 Flash (Medium)" ;;
     flash|flash-high)              printf '%s' "Gemini 3.8 Flash (High)" ;;

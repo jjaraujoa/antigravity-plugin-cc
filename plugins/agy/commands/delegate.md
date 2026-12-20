@@ -31,7 +31,7 @@ bash "${CLAUDE_PLUGIN_ROOT}/scripts/agy-run.sh" ask [--model <alias>] "<brief>"
   heredoc for multi-line text) so `"`, `$`, `;`, `\` and backticks can't
   break out.
 
-Aliases for `<alias>`: `hydrogen[-low|-medium|-high|-xhigh]`,
+Aliases for `<alias>`: `helium[-low|-medium|-high|-xhigh]`, `hydrogen[-low|-medium|-high|-xhigh]`,
 `neon[-low|-medium|-high|-xhigh]`, `flash-low`, `flash-medium`, `flash`, `pro-low`, `pro-medium`,
 `pro`, `sonnet`, `opus`, `gpt-oss`. Model ids or display names from `agy models` (e.g.
 `"Claude Opus 5.5 (High)"`) are passed through to `agy --model`. Run `/agy:help` for the
